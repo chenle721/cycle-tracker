@@ -1,0 +1,628 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  color: #333;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* --- Header --- */
+.app-header {
+  background: linear-gradient(135deg, #07C160, #06AD56);
+  color: #fff;
+  padding: 32px 20px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.disclaimer-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  background: rgba(255,255,255,0.2);
+  padding: 2px 10px;
+  border-radius: 10px;
+  color: rgba(255,255,255,0.9);
+}
+
+/* --- Period Check-in Banner --- */
+.checkin-banner {
+  margin: 12px 12px 0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.checkin-banner.hidden {
+  display: none;
+}
+
+.banner-state.hidden {
+  display: none;
+}
+
+.checkin-question {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+.checkin-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.checkin-btn {
+  flex: 1;
+  max-width: 140px;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.checkin-btn.yes {
+  background: #E91E63;
+  color: #fff;
+}
+
+.checkin-btn.yes:active {
+  background: #C2185B;
+}
+
+.checkin-btn.no {
+  background: #E0E0E0;
+  color: #555;
+}
+
+.checkin-btn.no:active {
+  background: #BDBDBD;
+}
+
+/* Manual entry link */
+.manual-link {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.manual-link:active {
+  color: #07C160;
+}
+
+/* --- Days buttons (来了几天了) --- */
+.days-btns {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.day-btn {
+  min-width: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid #E91E63;
+  border-radius: 20px;
+  background: #fff;
+  color: #E91E63;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.day-btn:active {
+  background: #E91E63;
+  color: #fff;
+}
+
+/* --- Month Navigator --- */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 8px;
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.nav-btn:active {
+  background: #eee;
+}
+
+.month-label {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* --- Weekday Row --- */
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  padding: 0 12px;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.weekday-row span:first-child,
+.weekday-row span:last-child {
+  color: #07C160;
+}
+
+/* --- Calendar Grid --- */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  padding: 0 12px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;
+  background: #fff;
+  transition: transform 0.1s;
+  min-height: 44px;
+}
+
+.calendar-day:active {
+  transform: scale(0.95);
+}
+
+.calendar-day.other-month {
+  color: #ccc;
+  background: transparent;
+  cursor: default;
+}
+
+.calendar-day.other-month:active {
+  transform: none;
+}
+
+.calendar-day .day-num {
+  position: relative;
+  z-index: 1;
+}
+
+/* Day states */
+.calendar-day.period {
+  background: #FCE4EC;
+  color: #C62828;
+  font-weight: 600;
+}
+
+.calendar-day.period-predicted {
+  background: #FCE4EC;
+  color: #C62828;
+  border: 2px dashed #E91E63;
+}
+
+.calendar-day.fertile-predicted {
+  background: #FFF3E0;
+  color: #E65100;
+  border: 2px dashed #FF9800;
+}
+
+.calendar-day.safe-predicted {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 2px dashed #4CAF50;
+}
+
+.calendar-day.recorded::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #07C160;
+}
+
+.calendar-day.today {
+  box-shadow: 0 0 0 2px #07C160;
+  font-weight: 700;
+}
+
+/* --- Legend --- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 14px 16px 8px;
+  font-size: 12px;
+  color: #666;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.period {
+  background: #E91E63;
+}
+
+.dot.period-pred {
+  background: #FCE4EC;
+  border: 2px dashed #E91E63;
+  width: 8px;
+  height: 8px;
+}
+
+.dot.fertile-pred {
+  background: #FFF3E0;
+  border: 2px dashed #FF9800;
+  width: 8px;
+  height: 8px;
+}
+
+.dot.safe-pred {
+  background: #E8F5E9;
+  border: 2px dashed #4CAF50;
+  width: 8px;
+  height: 8px;
+}
+
+.dot.recorded {
+  background: #07C160;
+  width: 6px;
+  height: 6px;
+}
+
+/* --- Record Panel --- */
+.record-panel {
+  margin: 12px 12px 0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+.record-panel.hidden {
+  display: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panel-header h3 {
+  font-size: 16px;
+  color: #333;
+}
+
+.period-tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.period-tag.yes {
+  background: #FCE4EC;
+  color: #C62828;
+}
+
+.period-tag.no {
+  background: #E8E8E8;
+  color: #888;
+}
+
+.btn-small {
+  padding: 6px 16px;
+  font-size: 13px;
+  border: none;
+  background: #07C160;
+  color: #fff;
+  border-radius: 16px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-small:active {
+  background: #06AD56;
+}
+
+.record-row {
+  margin-bottom: 12px;
+}
+
+.record-row label {
+  font-size: 13px;
+  color: #999;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background: #fff;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.chip:active {
+  background: #f0f0f0;
+}
+
+.chip.selected {
+  background: #E8F5E9;
+  border-color: #07C160;
+  color: #07C160;
+  font-weight: 500;
+}
+
+.note-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: vertical;
+  min-height: 60px;
+  font-family: inherit;
+  color: #333;
+  background: #fafafa;
+}
+
+.note-input:focus {
+  outline: none;
+  border-color: #07C160;
+  background: #fff;
+}
+
+.record-hint {
+  font-size: 12px;
+  color: #bbb;
+  margin-top: 8px;
+  text-align: center;
+  min-height: 16px;
+}
+
+/* --- Reset --- */
+.reset-area {
+  text-align: center;
+  margin-top: 24px;
+  padding: 0 12px;
+}
+
+.reset-btn {
+  padding: 8px 20px;
+  font-size: 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #999;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.reset-btn:active {
+  background: #fee;
+  border-color: #E91E63;
+  color: #E91E63;
+}
+
+/* --- Modal --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.modal-small {
+  max-width: 300px;
+}
+
+.modal h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.modal h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.date-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #333;
+  background: #fafafa;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #07C160;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  background: #07C160;
+  color: #fff;
+  border-radius: 24px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.btn-primary:active {
+  background: #06AD56;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #666;
+  border-radius: 24px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn-secondary:active {
+  background: #f0f0f0;
+}
+
+.btn-danger {
+  width: 100%;
+  padding: 8px;
+  font-size: 13px;
+  border: 1px solid #E91E63;
+  background: #fff;
+  color: #E91E63;
+  border-radius: 24px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.btn-danger:active {
+  background: #FCE4EC;
+}
+
+.error-msg {
+  color: #E53935;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.error-msg.hidden {
+  display: none;
+}
+
+.modal-actions {
+  margin: 12px 0;
+}
+
+.day-info {
+  text-align: left;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.day-info span {
+  color: #333;
+  font-weight: 500;
+}

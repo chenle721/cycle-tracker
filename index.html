@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="经期日历">
+<meta name="theme-color" content="#07C160">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+<title>经期日历</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1>🌸 经期日历</h1>
+    <p class="disclaimer-badge">推算仅供参考</p>
+  </header>
+
+  <!-- Period Check-in Banner -->
+  <div id="checkinBanner" class="checkin-banner hidden">
+    <!-- State: initial question -->
+    <div id="bannerInitial" class="banner-state">
+      <p class="checkin-question">今天来经期了吗？</p>
+      <div class="checkin-btns">
+        <button id="checkinYes" class="checkin-btn yes">是，来了</button>
+        <button id="checkinNo" class="checkin-btn no">还没来</button>
+      </div>
+      <p class="manual-link" id="manualEntryLink">我記得这个月经期日期 →</p>
+    </div>
+
+    <!-- State: ask how many days -->
+    <div id="bannerAskDays" class="banner-state hidden">
+      <p class="checkin-question">来了几天了？</p>
+      <div class="days-btns" id="daysButtons">
+        <button class="day-btn" data-days="1">1天</button>
+        <button class="day-btn" data-days="2">2天</button>
+        <button class="day-btn" data-days="3">3天</button>
+        <button class="day-btn" data-days="4">4天</button>
+        <button class="day-btn" data-days="5">5天</button>
+        <button class="day-btn" data-days="6">6天</button>
+        <button class="day-btn" data-days="7">7天</button>
+      </div>
+    </div>
+
+    <!-- State: ask still bleeding -->
+    <div id="bannerBleeding" class="banner-state hidden">
+      <p class="checkin-question">今天还在流血吗？</p>
+      <div class="checkin-btns">
+        <button id="bleedingYes" class="checkin-btn yes">还在</button>
+        <button id="bleedingNo" class="checkin-btn no">没来，结束了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Month Navigator -->
+  <div class="month-nav">
+    <button id="prevMonth" class="nav-btn">◀</button>
+    <span id="monthLabel" class="month-label">2026年 5月</span>
+    <button id="nextMonth" class="nav-btn">▶</button>
+  </div>
+
+  <!-- Weekday Header -->
+  <div class="weekday-row">
+    <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+  </div>
+
+  <!-- Calendar Grid -->
+  <div id="calendarGrid" class="calendar-grid"></div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <span class="legend-item"><i class="dot period"></i>经期确认</span>
+    <span class="legend-item"><i class="dot period-pred"></i>推算经期</span>
+    <span class="legend-item"><i class="dot fertile-pred"></i>推算易孕期</span>
+    <span class="legend-item"><i class="dot safe-pred"></i>推算安全期</span>
+    <span class="legend-item"><i class="dot recorded"></i>有记录</span>
+  </div>
+
+  <!-- Daily Record Panel -->
+  <div id="recordPanel" class="record-panel hidden">
+    <div class="panel-header">
+      <h3 id="panelDate">今天</h3>
+      <span id="panelPeriodTag" class="period-tag"></span>
+      <button id="saveRecord" class="btn-small">保存</button>
+    </div>
+
+    <div class="record-row">
+      <label>今日情绪</label>
+      <div id="moodSelect" class="chip-group">
+        <button data-value="happy" class="chip">😊 开心</button>
+        <button data-value="neutral" class="chip">😐 一般</button>
+        <button data-value="sad" class="chip">😢 低落</button>
+        <button data-value="irritable" class="chip">😤 烦躁</button>
+      </div>
+    </div>
+
+    <div class="record-row">
+      <label>生理状态</label>
+      <div id="physicalSelect" class="chip-group">
+        <button data-value="none" class="chip">无异常</button>
+        <button data-value="cramps" class="chip">痛经</button>
+        <button data-value="backache" class="chip">腰酸</button>
+        <button data-value="breast" class="chip">乳房胀痛</button>
+        <button data-value="fatigue" class="chip">疲劳</button>
+        <button data-value="headache" class="chip">头痛</button>
+        <button data-value="discharge" class="chip">分泌物增多</button>
+      </div>
+    </div>
+
+    <div class="record-row">
+      <label>备注</label>
+      <textarea id="noteInput" class="note-input" placeholder="记录今天的身体感受…" maxlength="200"></textarea>
+    </div>
+
+    <p id="recordHint" class="record-hint"></p>
+  </div>
+
+  <!-- Reset -->
+  <div class="reset-area">
+    <button id="resetBtn" class="reset-btn">清除全部数据</button>
+  </div>
+
+</div>
+
+<!-- Manual Date Entry Modal -->
+<div id="manualModal" class="modal-overlay hidden">
+  <div class="modal">
+    <h2>录入经期日期</h2>
+    <p class="modal-desc">输入这个月经期开始和结束的日期，系统按 30 天周期推算</p>
+
+    <div class="form-group">
+      <label>开始日期</label>
+      <input type="date" id="manualStartDate" class="date-input">
+    </div>
+    <div class="form-group">
+      <label>结束日期</label>
+      <input type="date" id="manualEndDate" class="date-input">
+    </div>
+
+    <p id="manualError" class="error-msg hidden"></p>
+    <button id="manualConfirm" class="btn-primary">保存并推算</button>
+    <button id="manualCancel" class="btn-secondary">取消</button>
+  </div>
+</div>
+
+<!-- Day Edit Modal -->
+<div id="dayModal" class="modal-overlay hidden">
+  <div class="modal modal-small">
+    <h3 id="dayModalTitle"></h3>
+    <div id="dayModalContent"></div>
+    <div id="dayModalActions" class="modal-actions"></div>
+    <button id="dayModalClose" class="btn-secondary">关闭</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
